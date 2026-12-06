@@ -1,0 +1,210 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Fonts (Roboto Condensed, Inter with cyrillic-ext) load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * AdmitPath design system — strictly monochrome editorial.
+ * Palette: #FFFFFF, #F2F2F2, #D9D9D9, #9A9A9A, #2B2B2B, #111111 (+ #555 hairlines on dark).
+ * The only colour: reach / target / likely accents — tiny dots and thin bars only.
+ */
+
+@theme inline {
+  --font-display: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Monochrome scale */
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-fog: var(--fog);
+  --color-ash: var(--ash);
+  --color-graphite: var(--graphite);
+  --color-ink: var(--ink);
+  --color-hairline: var(--hairline);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  /* Result-level accents (dots / thin bars only) */
+  --color-reach: var(--reach);
+  --color-target: var(--target);
+  --color-likely: var(--likely);
+
+  --shadow-float: var(--shadow-soft);
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --paper: oklch(1 0 0);            /* #FFFFFF */
+  --mist: oklch(0.9612 0 0);        /* #F2F2F2 */
+  --fog: oklch(0.8853 0 0);         /* #D9D9D9 */
+  --ash: oklch(0.6862 0 0);         /* #9A9A9A */
+  --graphite: oklch(0.2891 0 0);    /* #2B2B2B */
+  --ink: oklch(0.1776 0 0);         /* #111111 */
+  --hairline: oklch(0.4495 0 0);    /* #555555 */
+  --on-dark: oklch(1 0 0);
+  --on-dark-muted: oklch(0.6862 0 0);
+
+  --reach: oklch(0.546 0.1436 23.1);    /* #B54747 */
+  --target: oklch(0.728 0.138 89.73);   /* #C9A227 */
+  --likely: oklch(0.5836 0.1084 154.69);/* #3E8E5E */
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--mist);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--fog);
+  --secondary-foreground: var(--ink);
+  --muted: var(--mist);
+  --muted-foreground: var(--ash);
+  --accent: var(--mist);
+  --accent-foreground: var(--ink);
+  --destructive: var(--reach);
+  --destructive-foreground: var(--paper);
+  --border: var(--fog);
+  --input: var(--fog);
+  --ring: var(--ink);
+  --chart-1: var(--ink);
+  --chart-2: oklch(0.45 0 0);
+  --chart-3: var(--ash);
+  --chart-4: oklch(0.8 0 0);
+  --chart-5: var(--graphite);
+  --sidebar: var(--mist);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--fog);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--fog);
+  --sidebar-ring: var(--ink);
+
+  --shadow-soft: 0 18px 40px -22px oklch(0.1776 0 0 / 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+}
+
+/* Huge hero headline: 48px mobile → 96px desktop */
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  font-size: 3rem;
+  @media (width >= 48rem) { font-size: 4.5rem; }
+  @media (width >= 64rem) { font-size: 6rem; }
+}
+
+@utility display-section {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  font-size: 2rem;
+  @media (width >= 48rem) { font-size: 2.75rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ash);
+}
+
+@utility photo-mono {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Minimal underline input */
+@utility field-line {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-fog);
+  border-radius: 0;
+  padding: 0.55rem 0;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.2s ease;
+  &::placeholder { color: var(--color-ash); }
+  &:focus { border-bottom-color: var(--color-ink); }
+  &[aria-invalid="true"] { border-bottom-color: var(--color-reach); }
+}
